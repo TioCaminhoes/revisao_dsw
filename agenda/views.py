@@ -1,6 +1,7 @@
 from .models import Event
 from django.shortcuts import render
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from .forms import EventForm
 
 # Views usando cbv
 
@@ -19,7 +20,7 @@ class EventDetailView(DetailView):
 class EventCreateView(CreateView):
     model = Event
     template_name = 'event_forms.html'
-    fields = ['title', 'data', 'capacity', 'is_online', 'link']
+    form_class = EventForm
     success_url = '/'
 
 

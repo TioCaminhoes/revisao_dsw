@@ -1,10 +1,9 @@
 from django.core.exceptions import ValidationError
-from django.utils import timezone
+from datetime import date
 
 def validate_future_date(value):
 
-    today = timezone.now().date()
-    if value.date() < today:
+    if value < date.today():
         raise ValidationError(
             'A data %(value)s é anterior a hoje.',
             params={'value': value},

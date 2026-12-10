@@ -1,10 +1,10 @@
 from django.db import models
-from django.core.validators import MinValueValidator, MaxValueValidator
+from django.core.validators import MinLengthValidator
 from .validators import validate_future_date
 
 
 class Event(models.Model):
-    title = models.CharField(max_length=200, validators=[MinValueValidator(1)])
+    title = models.CharField(max_length=200, validators=[MinLengthValidator(5)])
     data = models.DateField(validators=[validate_future_date])
     capacity = models.PositiveBigIntegerField()
     is_online = models.BooleanField(default=False)
